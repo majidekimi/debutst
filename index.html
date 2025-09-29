@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="shortcut icon" type="x-icon" href="matcha.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Debut ✨</title>
+  <style>
+    :root{
+      --ink:#3b2f2f;
+      --paper:#fff9e8;
+      --trim:#c2a97e;
+      --shadow:0 6px 18px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family: Georgia, serif;
+      color:var(--ink);
+      background:url('scrapbook.png') center / cover fixed no-repeat;
+      line-height:1.65;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:rgba(255,248,220,.74);
+      backdrop-filter:blur(1px);
+      z-index:-1;
+    }
+
+    /* Navbar */
+    .corner{
+      position:fixed; top:18px; left:18px; z-index:20;
+    }
+    .menu-toggle{
+  background:#fffaf0;             /* always visible light background */
+  color:var(--ink);               /* dark ink color for the text */
+  border:2px solid var(--trim);
+  border-radius:10px;
+  padding:8px 14px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 3px 8px rgba(0,0,0,.25);
+  transition:transform .15s ease, filter .15s ease;
+}
+.menu-toggle:hover{ 
+  transform:translateY(-2px); 
+  filter:brightness(1.05); 
+}
+
+    .corner-links{
+      display:none;
+      flex-direction:column;
+      margin-top:8px;
+      overflow:hidden;
+      background:#fffdf6;
+      border:2px solid var(--trim);
+      border-radius:10px;
+      box-shadow:0 3px 8px rgba(0,0,0,.25);
+      animation:slideDown .3s ease forwards;
+    }
+    .corner-links a{
+      text-decoration:none;
+      color:var(--ink);
+      padding:12px 18px;
+      border-bottom:1px solid #e0d3b8;
+      font-weight:600;
+    }
+    .corner-links a:last-child{ border-bottom:none; }
+    .corner-links a:hover{ background:#f7f0dc; }
+
+    .corner.open .corner-links{ display:flex; }
+
+    @keyframes slideDown{
+      from{opacity:0;transform:translateY(-10px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    /* Header */
+    header{ padding:80px 16px 40px; text-align:center; }
+    .hero-paper{
+      display:inline-block; background:rgba(255,255,245,.96);
+      border:2px solid var(--trim); border-radius:14px;
+      padding:36px 40px; box-shadow:var(--shadow); position:relative;
+      max-width:min(920px, 92vw);
+    }
+    .hero-paper::before, .hero-paper::after{
+      content:""; position:absolute; width:120px; height:30px;
+      background:rgba(250,225,185,.92); border:1px dashed #a08060;
+      box-shadow:0 2px 6px rgba(0,0,0,.25); z-index:2;
+    }
+    .hero-paper::before{ top:-16px; left:18%; transform:rotate(-8deg); }
+    .hero-paper::after{ top:-18px; right:18%; transform:rotate(7deg); }
+
+    h1{ margin:0 0 6px; font-size:clamp(2.2rem, 4.6vw, 3.2rem); font-family:"Brush Script MT", cursive; }
+    .subtitle{ margin:0; font-style:italic }
+
+    /* Main content */
+    main{ padding:60px 16px; }
+    .stack{ display:grid; gap:40px; max-width:900px; margin:0 auto; }
+
+    .card{
+      background:#fffef6; border:2px solid var(--trim);
+      border-radius:14px; padding:32px;
+      box-shadow:var(--shadow);
+      position:relative;
+      transform:rotate(-1deg);
+    }
+    .card:nth-child(even){ transform:rotate(1.2deg); }
+    .card h2{ margin:0 0 14px; font-family:"Courier New", monospace; color:#4b3621; font-size:1.4rem; }
+
+    /* RSVP images */
+    .card.rsvp img{
+      display:block;
+      margin:14px auto;
+      border:2px solid var(--trim);
+      border-radius:10px;
+      box-shadow:var(--shadow);
+      max-width:150px;
+    }
+
+    /* Polaroids */
+    /* Polaroid Gallery tweaks */
+#gallery.card {
+  display: inline-block;   /* shrink to fit content */
+  max-width: 500px;        /* don’t stretch too much */
+  margin: 0 auto;          /* center it */
+}
+
+.polaroids {
+  display: flex;
+  flex-direction: column;  /* stack vertically */
+  gap: 24px;               /* space between polaroids */
+  align-items: center;     /* keep frames centered */
+}
+
+.polaroid {
+  background:#fff;
+  padding:12px;
+  border:2px solid #ccc;
+  border-radius:6px;
+  box-shadow:2px 4px 8px rgba(0,0,0,0.3);
+  text-align:center;
+  max-width:200px;         /* portrait-ish size */
+  transform:rotate(-2deg);
+}
+
+.polaroid:nth-child(2){ transform:rotate(1.5deg); }
+.polaroid:nth-child(3){ transform:rotate(-1deg); }
+
+.polaroid img{
+  max-width:100%;
+  border-radius:4px;
+  margin-bottom:8px;
+}
+
+.caption{
+  font-size:1rem;
+  font-style:italic;
+}
+    html {
+  scroll-behavior: smooth;
+}
+.card.date {
+  display: inline-block;   /* shrink-wrap to content */
+  max-width: 400px;        /* prevent it from getting too wide */
+  margin: 0 auto;          /* center it in the grid */
+}
+.ribbon{
+      margin:20px auto 0; max-width:980px; padding:10px 14px;
+      background:rgba(255,255,255,.9); border:2px dashed var(--trim);
+      border-radius:12px; font-family:"Courier New", monospace; box-shadow:var(--shadow);
+    }
+    .ribbon a{ color:#4b3621; text-decoration:none; padding:0 .6rem }
+    .ribbon a:hover{ text-decoration:underline; }
+
+    /* --- Sections --- */
+    main{ padding:26px 12px 40px; }
+    .stack{ max-width:980px; margin:0 auto; display:grid; gap:26px; }
+
+
+  </style>
+</head>
+<body id="top">
+  <!-- Collapsible Nav -->
+  <nav class="corner" aria-label="Quick actions">
+    <button class="menu-toggle">☰ Menu</button>
+    <div class="corner-links">
+      <a href="#top">🏠 Home</a>
+      <a href="rsvp.html">📌 RSVP</a>
+      <a href="#guest-messages">💌 Guest Messages</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <div class="hero-paper">
+      <h1>Fyang's Debut ✨</h1>
+      <p class="subtitle">Welcome to my 18th birthday celebration — a scrapbook of memories.</p>
+    </div>
+    <div class="ribbon">
+      <a href="#details">Details</a> | 
+      <a href="#gallery">Gallery</a> | 
+      <a href="#guest-messages">Messages</a>
+    </div>
+
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <div id="details" class="stack">
+      <!-- Date & Time -->
+      <section class="card date" aria-labelledby="dt">
+        <h2 id="dt">📅 Date & Time</h2>
+        <p>October 18, 2025 • 7 ~ 9 PM</p>
+        <p>Please arrive a little early. e.g (6:30PM)</p>
+      </section>
+
+      <!-- Venue -->
+      <section class="card venue" aria-labelledby="vn">
+        <h2 id="vn">📍 Venue</h2>
+        <p>Jollibee Rotonda ~ Corner Dr. Sixto Antonio Ave., Pasig, Metro Manila</p>
+        <p>Attire: Casual / Semi-Casual</p>
+      </section>
+
+      <!-- RSVP -->
+      <section class="card rsvp" aria-labelledby="rv">
+        <h2 id="rv">💌 RSVP</h2>
+        <p>Heyyaa! My birthday is in 3 weeks, I’ll be having a party the day after my birthday since it’ll be the only day everyone’s probably available. And I was wondering if you'd be there. If you are, then YAYY! Wear whatever you want because the theme doesn’t really matter, and NO take backs!!</p>
+        <br>
+        <p>And here's a lil idea on what you can give if you’ll have a hard time thinking about any gifts. (THESE ARE OPTIONAL)</p>
+        <br>
+        <p>I LOOOOOVE CROCHETING! Although I may not have enough time to do much, buuuut I’m really into it. Plus, I don’t have enough yarns for some of my projects— so yarns would be nice and there are plenty of sizes but only use 3(for now). I mainly use “8ply” yarns for not-so-big projects, “4-5ply” yarns for small projects, and “Chunky” yarns for big projects hihi:)</p>
+        <br>
+        <img src="kroket.png" alt="Crochet yarn">
+        <p>Other than that, I LOVE CUTE POMPOMPURIN STUFF UEUEUE PLS GIV LIKE ISN'T HE JUST ADORABLET_T.</p>
+        <br>
+        <img src="pompom.jpg" alt="Pompompurin">
+        <p>I also like Shark stuff, I just find them more endearing and more likeable than dolphins after discovering that dolphins are awful in the sea… Yes to SHARFS!</p>
+        <br>
+        <img src="sharf.jpg" alt="Shark">
+        <br>
+        <p>Ig that’s all. Again, these are only optional!❤️</p>
+        <br>
+        <p><strong>Tap the menu above</strong> or <a href="rsvp.html">click here</a> to RSVP.</p>
+        <p>Contact: 0936-948-1724</p>
+      </section>
+
+      <!-- Polaroid Gallery -->
+      <section id="gallery" class="card">
+        <h2>📷 Little Polaroids</h2>
+        <div class="polaroids">
+          <figure class="polaroid">
+            <img src="dbpt1.png" alt="1">
+            <figcaption class="caption">𐙚 ⋆˚</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <img src="dbpt3.png" alt="3">
+            <figcaption class="caption">✮⋆˙</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <img src="dbpt2.png" alt="2">
+            <figcaption class="caption">⋆˚꩜｡</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Guest Messages -->
+      <section id="guest-messages" class="card">
+        <h2>💌 Guest Messages</h2>
+        <p>Leave your love, wishes, or fun little doodles here! This space is for all of you to add your voices to my scrapbook memory.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Script -->
+  <script>
+    const nav = document.querySelector(".corner");
+    const toggle = document.querySelector(".menu-toggle");
+
+    toggle.addEventListener("click", () => {
+      nav.classList.toggle("open");
+    });
+  </script>
+</body>
+</html>
+
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="shortcut icon" type="x-icon" href="matcha.jpg">
+  <title>Guest Messages 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --ink:#3b2f2f; --paper:#fff9e8; --trim:#c2a97e; --shadow:0 6px 18px rgba(0,0,0,.25); }
+    body {
+      margin:0; font-family:Georgia, serif; color:var(--ink);
+      background:url('scrapbook.png') center / cover fixed no-repeat;
+    }
+    body::before {
+      content:""; position:fixed; inset:0;
+      background:rgba(255,248,220,.74);
+      backdrop-filter:blur(1px); z-index:-1;
+    }
+
+    header { padding:60px 16px 20px; text-align:center; }
+    .hero-paper {
+      display:inline-block; background:rgba(255,255,245,.96);
+      border:2px solid var(--trim); border-radius:14px;
+      padding:24px 28px; box-shadow:var(--shadow); position:relative;
+    }
+    h1 { font-family:"Brush Script MT", cursive; }
+
+    main { padding:30px 12px 50px; max-width:720px; margin:0 auto; }
+    form {
+      background:#fffef6; border:2px solid var(--trim);
+      border-radius:12px; padding:20px; box-shadow:var(--shadow);
+      margin-bottom:20px;
+    }
+    label { display:block; margin:12px 0 4px; font-weight:bold; font-family:"Courier New", monospace; }
+    input, textarea {
+      width:100%; padding:10px; margin-bottom:10px;
+      border:2px dashed #c59b6c; border-radius:8px;
+      background:#fffaf3;
+    }
+    button {
+      padding:10px 18px; background:#c59b6c; color:white; font-weight:bold;
+      border:none; border-radius:8px; cursor:pointer;
+    }
+    button:hover { background:#a87f52; }
+    .messages {
+      background:#fffef6; border:2px solid var(--trim); border-radius:12px;
+      padding:20px; box-shadow:var(--shadow);
+    }
+    .msg { padding:10px; border-bottom:1px dashed #d8b994; }
+    .msg strong { font-family:"Courier New", monospace; }
+
+    footer { text-align:center; padding:20px; background:rgba(255,255,255,.9); }
+
+    /* Login overlay */
+    #loginScreen {
+      position:fixed; inset:0; background:rgba(255,255,245,0.95);
+      display:flex; align-items:center; justify-content:center;
+      z-index:999;
+    }
+    #loginBox {
+      background:white; padding:30px; border:2px solid var(--trim);
+      border-radius:12px; box-shadow:var(--shadow);
+      text-align:center; max-width:300px;
+    }
+    #loginBox input {
+      width:100%; padding:10px; margin:10px 0;
+      border:2px solid var(--trim); border-radius:8px;
+    }
+    #loginBox button {
+      padding:8px 14px; background:var(--trim); color:white;
+      border:none; border-radius:6px; font-weight:bold;
+      cursor:pointer;
+    }
+    #loginBox p { font-size:0.9rem; margin-top:10px; color:#444; }
+    .error { color:red; margin-top:10px; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <!-- Login screen -->
+  <div id="loginScreen">
+    <div id="loginBox">
+      <h2>🔑 Enter Access Code</h2>
+      <input type="password" id="passwordInput" placeholder="Type your password">
+      <button id="loginBtn">Enter</button>
+      <p>Please type <b>attender</b> and submit to enter site.</p>
+      <div id="loginError" class="error"></div>
+    </div>
+  </div>
+
+  <!-- Page Content -->
+  <header>
+    <div class="hero-paper">
+      <h1>💌 Guest Messages</h1>
+      <p class="subtitle">Leave your wishes & notes in this scrapbook.</p>
+    </div>
+  </header>
+
+  <main>
+    <form id="messageForm">
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" required>
+      <label for="message">Message:</label>
+      <textarea id="message" rows="5" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+
+    <div class="messages" id="messages">
+      <h2>📌 Pinned Messages</h2>
+    </div>
+  </main>
+
+  <footer>
+    <a href="#top">← Back to Scrapbook</a>
+  </footer>
+
+  <script>
+    const loginScreen = document.getElementById("loginScreen");
+    const loginBtn = document.getElementById("loginBtn");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginError = document.getElementById("loginError");
+
+    let devMode = false; // developer mode flag
+    let saved = [];
+
+    loginBtn.addEventListener("click", () => {
+      const pw = passwordInput.value.trim().toLowerCase();
+      if(pw === "attender"){
+        devMode = false;
+        initMessages();
+        loginScreen.style.display="none";
+      } else if(pw === "developer"){ 
+        // hidden dev mode (no saving)
+        devMode = true;
+        initMessages();
+        loginScreen.style.display="none";
+      } else {
+        loginError.textContent = "❌ Wrong password!";
+      }
+    });
+
+    function initMessages(){
+      const form = document.getElementById("messageForm");
+      const messagesDiv = document.getElementById("messages");
+
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQmw7QI6HWk7LqlYxVWtGLk_h_VwOhCiurUSJw9YZ6JtOFUEt5rufPucqHNTrqkcTJ/exec" // replace with the Apps Script URL
+
+  // Load existing messages
+  fetch(SCRIPT_URL)
+    .then(res => res.json())
+    .then(data => {
+      data.forEach(({name, text}) => addMessage(name, text));
+    });
+
+  // Handle new submissions
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const text = document.getElementById("message").value.trim();
+    if(!name || !text) return;
+
+    addMessage(name, text);
+
+    // Send to Google Sheets
+    fetch(SCRIPT_URL, {
+  method: "POST",
+  body: new URLSearchParams({
+    name: name,
+    text: text
+  })
+});
+
+
+    form.reset();
+  });
+
+  function addMessage(name, text){
+    const el = document.createElement("div");
+    el.className="msg";
+    el.innerHTML=`<strong>${name}:</strong> ${text}`;
+    messagesDiv.appendChild(el);
+  }
+
+
+      function addMessage(name, text){
+        const el = document.createElement("div");
+        el.className="msg";
+        el.innerHTML=`<strong>${name}:</strong> ${text}`;
+        messagesDiv.appendChild(el);
+      }
+    }
+  </script>
+</body>
+</html>

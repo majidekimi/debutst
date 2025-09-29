@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="shortcut icon" type="x-icon" href="matcha.jpg">
+  <title>RSVP – No ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --ink:#3b2f2f;
+      --paper:#fff9e8;
+      --trim:#c2a97e;
+      --shadow:0 6px 18px rgba(0,0,0,.25);
+    }
+    body{
+      margin:0;
+      font-family: Georgia, serif;
+      color:var(--ink);
+      background:url('scrapbook.png') center / cover fixed no-repeat;
+    }
+    body::before{
+      content:""; position:fixed; inset:0;
+      background:rgba(255,248,220,.74); backdrop-filter:blur(1px); z-index:-1;
+    }
+    .corner{
+      position:fixed; top:18px; left:18px; z-index:10;
+    }
+    .corner a{
+      text-decoration:none; color:var(--ink);
+      background:#fffaf0; border:2px solid #b89a72;
+      border-radius:10px; padding:10px 14px;
+      box-shadow:0 3px 8px rgba(0,0,0,.25);
+      font-weight:700;
+    }
+    header{ padding:60px 16px 20px; text-align:center; }
+    .hero-paper{
+      display:inline-block; background:rgba(255,255,245,.96);
+      border:2px solid var(--trim); border-radius:14px;
+      padding:24px 28px; box-shadow:var(--shadow);
+    }
+    .card{
+      background:#fffef6; border:2px solid var(--trim);
+      border-radius:12px; padding:20px; box-shadow:var(--shadow);
+      max-width:720px; margin:40px auto; text-align:center;
+    }
+    .card > img{
+      display:block; margin:14px auto; border:2px solid var(--trim);
+      border-radius:10px; box-shadow:var(--shadow);
+      max-width:150px; height:auto;
+    }
+    input[type="text"], input[type="password"]{
+      padding:8px; border:2px solid var(--trim); border-radius:6px;
+      width:70%; margin-bottom:10px;
+    }
+    button{
+      padding:8px 14px; border:none; background:var(--trim);
+      color:white; border-radius:6px; font-weight:bold; cursor:pointer;
+    }
+    button:hover{ background:#a08060; }
+    .error{ color:red; margin-top:8px; }
+    .caption{ font-size:0.9rem; font-style:italic; color:#5a4632; }
+    .role-box{
+      margin:20px auto;
+      padding:14px;
+      border:2px solid var(--trim);
+      border-radius:10px;
+      background:#fffaf0;
+      max-width:400px;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <nav class="corner">
+    <a href="rsvp.html">↩️ Back to ✅❌</a>
+    <button id="logoutBtn" style="
+      margin-left:10px;
+      background:#ff6b6b;
+      border:none;
+      border-radius:8px;
+      color:white;
+      padding:8px 12px;
+      font-weight:bold;
+      cursor:pointer;
+    ">🚪 Logout</button>
+  </nav>
+
+  <!-- Role selection box -->
+  <div class="role-box" id="roleBox">
+    <h3>Are you an Attender or Developer?</h3>
+    <button onclick="selectRole('attender')">Attender</button>
+    <button onclick="selectRole('developer')">Developer</button>
+    <div id="passwordBox" style="display:none; margin-top:10px;">
+      <input type="password" id="devPassword" placeholder="Enter Developer Password">
+      <br>
+      <button onclick="checkPassword()">Submit</button>
+      <p id="passError" class="error"></p>
+    </div>
+  </div>
+
+  <div id="mainContent" style="display:none;">
+    <header>
+      <div class="hero-paper">
+        <h1>Fyang's Debut ✨</h1>
+        <p>Sorry you can’t make it</p>
+      </div>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Aww:(( Sucks to know you won’t be there, either way, I’m glad you still gave this some time. Would’ve been nice to have you there. Please enter your name below and send your love na lang hehe.</h2>
+        <img src="delemagaponta.png" alt="nonopunta:(?)">
+
+        <div class="empty-box">
+          <input type="text" id="nameInput" placeholder="Enter your name">
+          <br>
+          <button onclick="showImage()">Submit</button>
+          <p id="errorMsg" class="error"></p>
+          <div id="popupArea"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function selectRole(role){
+      if(role === "attender"){
+        localStorage.setItem("userRole","attender");
+        document.getElementById("roleBox").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+      }
+      if(role === "developer"){
+        document.getElementById("passwordBox").style.display = "block";
+      }
+    }
+
+    function checkPassword(){
+      const pass = document.getElementById("devPassword").value;
+      const passError = document.getElementById("passError");
+      if(pass === "dadeveloper"){
+        localStorage.setItem("userRole","developer");
+        document.getElementById("roleBox").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        passError.textContent = "";
+      } else {
+        passError.textContent = "❌ Incorrect password.";
+      }
+    }
+
+    function showImage() {
+      const nameInput = document.getElementById("nameInput");
+      const errorMsg = document.getElementById("errorMsg");
+      const popupArea = document.getElementById("popupArea");
+
+      let name = nameInput.value.trim();
+
+      if (name === "") {
+        errorMsg.textContent = "please input REAL name in the box before submitting";
+        popupArea.innerHTML = "";
+        return;
+      }
+
+      errorMsg.textContent = "";
+
+      // Load submissions
+      let noList = JSON.parse(localStorage.getItem("noRSVP") || "[]");
+
+      // 🔒 Check if this name already submitted
+      let already = noList.find(n => n.toLowerCase() === name.toLowerCase());
+      if (already) {
+        popupArea.innerHTML = `<p>⚠️ ${name}, you already submitted your response.</p>`;
+        return;
+      }
+
+      // Save new name
+      noList.push(name);
+      localStorage.setItem("noRSVP", JSON.stringify(noList));
+
+      // 🌍 (Global check: send this info to a server/database here if available)
+
+      popupArea.innerHTML = `
+        <p>dahil diyan, send your love right here!!</p>
+        <img src="QR.png" alt="">
+        <div class="caption">(optional)</div>
+      `;
+    }
+
+    // Auto-login persistence across pages
+    window.addEventListener("load", () => {
+      let savedRole = localStorage.getItem("userRole");
+      if(savedRole){
+        document.getElementById("roleBox").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+      }
+    });
+    // Logout button clears role and refreshes
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("userRole");
+      location.reload();
+    });
+  </script>
+</body>
+</html>

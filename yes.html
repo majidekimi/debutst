@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="shortcut icon" type="x-icon" href="matcha.jpg">
+  <title>My Debut ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --ink:#3b2f2f;
+      --paper:#fff9e8;
+      --trim:#c2a97e;
+      --shadow:0 6px 18px rgba(0,0,0,.25);
+    }
+    body{
+      margin:0;
+      font-family: Georgia, serif;
+      color:var(--ink);
+      line-height:1.65;
+      background:url('scrapbook.png') center / cover fixed no-repeat;
+    }
+    body::before{
+      content:""; position:fixed; inset:0;
+      background:rgba(255,248,220,.74); backdrop-filter:blur(1px); z-index:-1;
+    }
+    .corner{
+      position:fixed; top:18px; left:18px; z-index:10;
+      display:flex; gap:10px;
+    }
+    .corner a, .corner button{
+      text-decoration:none; color:var(--ink);
+      background:#fffaf0; border:2px solid #b89a72;
+      border-radius:10px; padding:10px 14px;
+      box-shadow:0 3px 8px rgba(0,0,0,.25);
+      font-weight:700; cursor:pointer;
+    }
+    .corner a:hover, .corner button:hover{ background:#f0e0c8; }
+    header{ padding:60px 16px 20px; text-align:center; }
+    .hero-paper{
+      display:inline-block; background:rgba(255,255,245,.96);
+      border:2px solid var(--trim); border-radius:14px;
+      padding:24px 28px; box-shadow:var(--shadow);
+      max-width:min(920px,92vw);
+    }
+    h1{ margin:0; font-size:2.2rem; font-family:"Brush Script MT", cursive; }
+    .card{
+      background:#fffef6; border:2px solid var(--trim);
+      border-radius:12px; padding:20px; box-shadow:var(--shadow);
+      max-width:720px; margin:40px auto; text-align:center;
+    }
+    .card img{
+      display:block; margin:14px auto; border:2px solid var(--trim);
+      border-radius:10px; box-shadow:var(--shadow);
+      max-width:150px; height:auto;
+    }
+    input[type="text"]{
+      padding:10px; border:2px solid var(--trim); border-radius:8px;
+      width:70%; font-size:1rem; margin-top:16px;
+    }
+    .submit-btn{
+      background:#c59b6c; color:white; padding:10px 18px;
+      border:none; border-radius:8px; font-weight:bold;
+      margin-top:12px; cursor:pointer;
+    }
+    .submit-btn:hover{ background:#a87f52; transform:scale(1.05); }
+    .seat-info{ margin-top:14px; font-weight:bold; white-space:pre-line; }
+    .extra-info{
+      margin-top:16px; padding:12px;
+      background:#fffaf0; border:2px dashed var(--trim);
+      border-radius:10px; text-align:left; font-size:0.95rem;
+      display:none;
+    }
+    .error{ color:red; margin-top:10px; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <nav class="corner">
+    <a href="rsvp.html">↩️ Back to ✅❌</a>
+    <button onclick="logout()">Log out</button>
+  </nav>
+  <header>
+    <div class="hero-paper">
+      <h1>Fyang's Debut ✨</h1>
+      <p>So glad you can make it!</p>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>REAALYY?:’) Thank you so much! Your presence would mean so much to me. Token cash are optional hehe, would be nice too to have gifts. Again, have some consideration, no back outs, please! See you soon!!</h2>
+      <p>Fill this out until the 5th of October!! USE YOUR REAL “FIRST” NAME ONLY!</p>
+      <img src="yisnamankelegaque.png" alt="YIESSSSESES">
+
+      <input type="text" id="guestName" placeholder="Enter your first name">
+      <br>
+      <button class="submit-btn" id="submitRSVP">Submit</button>
+      <div id="errorMsg" class="error"></div>
+      <div class="seat-info" id="seatInfo">Tables available: Assigned per guest list</div>
+      <div class="extra-info" id="extraInfo"></div>
+    </section>
+  </main>
+
+  <script>
+  const submitBtn = document.getElementById("submitRSVP");
+  const guestName = document.getElementById("guestName");
+  const seatInfo = document.getElementById("seatInfo");
+  const errorMsg = document.getElementById("errorMsg");
+  const extraInfo = document.getElementById("extraInfo");
+
+  // Replace this with your Google Apps Script Web App URL
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx56PIt8DI8YvN1wgSjc7Em8bpLk4gqPeqWC_R6EprIuuREZsJBJGW0JDYH6H5PHYm9/exec";
+
+  const tableAssignments = {
+  //Females
+    "kyle":      {table:1, gift:"Rose"},
+    "janelle":   {table:1, gift:"Treasure"},
+    "annetrixie":{table:1, gift:"Treasure"},
+    "maouie":    {table:2, gift:"Rose"},
+    "jenny":     {table:2, gift:"Rose"},
+    "krisha":    {table:2, gift:"Rose"},
+    "yexha":     {table:2, gift:"Treasure"},
+    "mary":      {table:3, gift:"Rose"},
+    "denielle":  {table:3, gift:"Treasure"},
+    "tiffany":   {table:3, gift:"Rose"},
+    "rhian":     {table:4, gift:"Rose"},
+    "melony":    {table:4, gift:"Rose"},
+    "mitch":     {table:4, gift:"Treasure"},
+    "rian":      {table:5, gift:"Treasure"},
+    "briana":    {table:5, gift:"Treasure"},
+    "chelsea":   {table:5, gift:"Treasure"},
+    "coline":    {table:5, gift:"Treasure"},
+    "love":      {table:8, gift:"Rose"},
+    "nicole":    {table:8, gift:"Rose"},
+    "geraldine": {table:6, gift:"Treasure"},
+    "elizabeth": {table:9, gift:"Treasure"},
+    "marszel":   {table:9},
+    "maria":     {table:7},
+    "patricia":  {table:7},
+    "dian":      {table:7},
+    "prinzel":   {table:9},
+    "micah":     {table:6},
+    "gazelle":   {table:6},
+    "krezel":    {table:9},
+
+    //Males
+    "deron":     {table:1, gift:"Rose"},
+    "ronnel":    {table:1, gift:"Treasure"},
+    "daniel":    {table:1, gift:"Treasure"},
+    "clian":     {table:1, gift:"Treasure"},
+    "hans":      {table:3, gift:"Treasure"},
+    "kriston":   {table:4, gift:"Treasure"},
+    "philip":    {table:4, gift:"Rose"},
+    "jomar":     {table:4, gift:"Rose"},
+    "angelo":    {table:4, gift:"Treasure"},
+    "gimel":     {table:6, gift:"Rose"},
+    "louie":     {table:8, gift:"Rose"},
+    "markie":    {table:8, gift:"Rose"},
+    "bong":      {table:6, gift:"Rose"},
+    "bone":      {table:7, gift:"Rose"},
+    "john ray":  {table:7},
+    "rage":      {table:6},
+    "jerus":     {table:3, gift:"Treasure"}
+  };
+
+  submitBtn.addEventListener("click", () => {
+    let rawName = guestName.value.trim();
+    let name = rawName.toLowerCase();
+
+    if(name === ""){
+      errorMsg.textContent = "Please input REAL name in the box before submitting";
+      return;
+    }
+
+    errorMsg.textContent = "";
+    extraInfo.style.display = "none";
+    extraInfo.textContent = "";
+
+    if(tableAssignments[name]){
+      let assignment = tableAssignments[name];
+      let giftText = assignment.gift ? ` (${assignment.gift})` : "";
+      seatInfo.textContent = `✅ Thank you ${rawName.toUpperCase()}! You are assigned to Table ${assignment.table}${giftText}`;
+
+      // Send RSVP to Google Sheets
+        fetch(SCRIPT_URL, {
+    method: "POST",
+    body: new URLSearchParams({
+      name: rawName.toUpperCase(),
+      table: assignment.table,
+      gift: assignment.gift || "None"
+    })
+  })
+  .then(res => res.text())
+  .then(res => console.log("RSVP saved:", res))
+  .catch(err => console.error("Error:", err));
+
+      // Show instructions
+      if(assignment.gift === "Treasure"){
+        extraInfo.style.display = "block";
+        extraInfo.textContent =
+          "YAYY THANK YOU! Please be informed that, you are part of my Treasures.\n\n" +
+          "You will bring your gift and must pick a partner, to model with while re-entering the venue, " +
+          "after that, you both must shout your name and state both your “I believe” :)";
+      } else if(assignment.gift === "Rose"){
+        extraInfo.style.display = "block";
+        extraInfo.textContent =
+          "YAYY THANK YOU! Please be informed that, you are part of my 18 Roses.\n\n" +
+          "You must provide your own rose as a gift. " +
+          "And what you need to do is to pick a song of YOUR choice to dance in front, with me :)";
+      }
+    } else {
+      seatInfo.textContent = `⚠️ Sorry, ${rawName.toUpperCase()}, you are not on the guest list.`;
+    }
+  });
+
+  function logout(){
+    location.href = "rsvp.html";
+  }
+</script>
+</body>
+</html>
